@@ -19,15 +19,9 @@ else if (is_player_1 == false)
 // Switch colours
 if (colour_switch)
 {
-	if (current_colour == "cyan")
-		current_colour = "magenta";
-	else if (current_colour == "magenta")
-		current_colour = "cyan";
-	else if (current_colour == "yellow")
-		current_colour = "black";
-	else if (current_colour == "black")
-		current_colour = "yellow";
-	image_index++;
+	colour_index = (colour_index + 1) % array_length(colour_palette);
+	current_colour = colour_palette[colour_index];
+	image_index = colour_index;
 }
 
 // Calculation for input direction (-1 for left, 1 for right, 0 for idle)

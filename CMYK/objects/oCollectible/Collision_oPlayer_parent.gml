@@ -1,25 +1,21 @@
 if (other.interact)
 {
-	if (other.is_player_1 == true)
+	if (other.current_colour == colour_type)
 	{
-		if (other.current_colour == "cyan" && colour_type == "cyan")
+		switch (colour_type)
 		{
-			instance_destroy();
-		}
-		else if (other.current_colour == "magenta" && colour_type == "magenta")
-		{
-			instance_destroy();
-		}
-	}
-	else if (other.is_player_1 == false)
-	{
-		if (other.current_colour == "yellow" && colour_type == "yellow")
-		{
-			instance_destroy();
-		}
-		else if (other.current_colour == "black" && colour_type == "black")
-		{
-			instance_destroy();
+			case "cyan":
+			//TODO: Implement mechanic
+				break;
+			case "magenta":
+			//TODO: Implement mechanic
+				break;
+			case "yelllow":
+			//TODO: Implement mechanic
+				break;
+			case "black":
+			//TODO: Implement mechanic
+				break;
 		}
 	}
 }
