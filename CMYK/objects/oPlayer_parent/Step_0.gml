@@ -1,7 +1,34 @@
 // Controls
-var right = keyboard_check(vk_right) || keyboard_check(ord("D"));
-var left = keyboard_check(vk_left) || keyboard_check(ord("A"));
-var jump = keyboard_check_pressed(vk_up) || keyboard_check_pressed(ord("W"))
+if (is_player_1 == true)
+{
+	right = keyboard_check(vk_right);
+	left = keyboard_check(vk_left);
+	jump = keyboard_check_pressed(vk_up);
+	interact = keyboard_check_pressed(vk_down);
+	colour_switch = keyboard_check_pressed(vk_control);
+}
+else if (is_player_1 == false)
+{
+	right = keyboard_check(ord("D"));
+	left = keyboard_check(ord("A"));
+	jump = keyboard_check_pressed(ord("W"));
+	interact = keyboard_check_pressed(ord("S"));
+	colour_switch = keyboard_check_pressed(vk_shift);
+}
+
+// Switch colours
+if (colour_switch)
+{
+	if (current_colour == "cyan")
+		current_colour = "magenta";
+	else if (current_colour == "magenta")
+		current_colour = "cyan";
+	else if (current_colour == "yellow")
+		current_colour = "black";
+	else if (current_colour == "black")
+		current_colour = "yellow";
+	image_index++;
+}
 
 // Calculation for input direction (-1 for left, 1 for right, 0 for idle)
 var move_dir = right - left;
@@ -40,7 +67,7 @@ else
 	}
 }
 
-// Coyote jump exec
+// Coyote jump execution
 if (jump && coyote_timer > 0)
 {
 	vsp = jump_vel;
