@@ -28,6 +28,9 @@ colour_switch = false;
 
 // Setting unique player colours
 if (is_player_1 == true)
-	current_colour = "cyan";
+	colour_palette = ["cyan", "magenta"];
 else
-	current_colour = "yellow";
+	colour_palette = ["yellow", "black"];
+
+colour_index = 0;
+current_colour = colour_palette[colour_index];
