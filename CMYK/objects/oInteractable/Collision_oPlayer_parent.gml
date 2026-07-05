@@ -1,3 +1,4 @@
+// Interact that changes player colour
 if (is_colour_switch == true)
 {
 	switch (colour_type)
@@ -19,7 +20,7 @@ if (is_colour_switch == true)
 		}
 		
 		// Yellow colour
-		case "yelllow":
+		case "yellow":
 		{
 			other.current_colour = other.colour_palette[colour_index.yellow];
 			other.image_index = colour_index.yellow;
@@ -36,29 +37,27 @@ if (is_colour_switch == true)
 	}
 }
 
+// Interact that scans for other interactables with the same ID to activate them
 else if (is_button == true)
 {
-	if (other.interact)
+	if (other.interact && other.current_colour == colour_type)
 	{
-		if (other.current_colour == colour_type)
+		var my_id = insts_id;
+		with (oInteractable)
 		{
-			// DO SOMETHING
+			if (insts_id == my_id)
+				is_active = true;
 		}
+		image_index = 4;
 	}
 }
 
-else if (is_box == true)
-{
-	if (other.current_colour == colour_type)
-	{
-		// HANDLE BOX PHYSICS	
-	}
-}
-
+// Interactable that teleports the player to target coordinates
 else if (is_teleporter == true)
 {
 	if (other.current_colour == colour_type)
 	{
-		// HANDLE TELEPORT COORDS	
+		other.x = target_x;
+		other.y = target_y;
 	}
 }

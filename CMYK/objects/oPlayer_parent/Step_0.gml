@@ -1,4 +1,4 @@
-// Controls
+// Controls for each player respectively
 if (is_player_1 == true)
 {
 	right = keyboard_check(vk_right);
@@ -18,22 +18,6 @@ else if (is_player_1 == false)
 // Calculation for input direction (-1 for left, 1 for right, 0 for idle)
 var move_dir = right - left;
 
-// Check for ground
-var is_grounded = place_meeting(x, y + 1, oWall);
-
-// Coyote timer management
-if (is_grounded)
-{
-	coyote_timer = coyote_duration;
-	if (vsp > 0)
-		vsp = 0;
-}
-else
-{
-	coyote_timer -= 1;
-	vsp += grav;
-}
-
 // Horizontal momentum
 if (move_dir != 0)
 {
@@ -52,11 +36,111 @@ else
 	}
 }
 
+// Horizontal collision
+var hit_wall = place_meeting(x + hsp, y, oWall);
+var hit_platform = false;
+
+  // Handles if the platform is active and the player is in the same colour
+var inst_h = instance_place(x + hsp, y, oInteractable);
+if (inst_h != noone)
+{
+	if (inst_h.is_platform == true && inst_h.is_active == true && inst_h.colour_type == current_colour)
+		hit_platform = true;
+}
+
+  // If hit_wall or hit_platform is true, commit pixel snapping
+if (hit_wall || hit_platform)
+{
+	while (true)
+	{
+		var next_x = x + sign(hsp);
+		var wall_block = place_meeting(next_x, y, oWall);
+		var plat_block = false;
+		
+		var check_plat = instance_place(next_x, y, oInteractable);
+		if (check_plat != noone)
+		{
+			if (check_plat.is_platform == true && check_plat.is_active == true && check_plat.colour_type == current_colour)
+				plat_block = true;
+		}
+		
+		if (!wall_block && !plat_block)
+			x = next_x;
+		else
+			break;
+	}
+	hsp = 0;
+}
+x += hsp;
+
+// Vertical collision
+var hit_floor = place_meeting(x, y + vsp, oWall);
+var hit_platform_v = false;
+
+  // Handles if the platform is active and the player is in the same colour
+var inst_v = instance_place(x, y + vsp, oInteractable);
+if (inst_v != noone)
+{
+	if (inst_v.is_platform == true && inst_v.is_active == true && inst_v.colour_type == current_colour)
+		hit_platform_v = true;
+}
+
+  // If hit_floor or hit_platform_v is true, do pixel snapping
+if (hit_floor || hit_platform_v)
+{
+	while (true)
+	{
+		var next_y = y + sign(vsp);
+		var wall_block_v = place_meeting(x, next_y, oWall);
+		var plat_block_v = false;
+		
+		var check_plat_v = instance_place(x, next_y, oInteractable);
+		if (check_plat_v != noone)
+		{
+			if (check_plat_v.is_platform == true && check_plat_v.is_active == true && check_plat_v.colour_type == current_colour)
+				plat_block_v = true;
+		}
+		
+		if (!wall_block_v && !plat_block_v)
+			y = next_y;
+		else
+			break;
+	}
+	vsp = 0;
+}
+y += vsp;
+
+
+// Check for ground
+var on_wall = place_meeting(x, y + 1, oWall);
+var on_platform = false;
+
+var inst_ground = instance_place(x, y + 1, oInteractable);
+if (inst_ground != noone)
+{
+	if (inst_ground.is_platform == true && inst_ground.is_active == true && inst_ground.colour_type == current_colour)
+		on_platform = true;
+}
+
+var is_grounded = on_wall || on_platform;
+
+// Coyote timer management
+if (is_grounded)
+{
+	coyote_timer = coyote_duration;
+	if (vsp > 0)
+		vsp = 0;
+}
+else
+{
+	coyote_timer -= 1;
+	vsp += grav;
+}
+
+
 // Coyote jump execution
 if (jump && coyote_timer > 0)
 {
 	vsp = jump_vel;
 	coyote_timer = 0;
 }
-
-move_and_collide(hsp, vsp, oWall);
