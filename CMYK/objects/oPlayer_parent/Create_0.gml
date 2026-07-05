@@ -18,19 +18,23 @@ if (is_player_1 == true)
 	sprite_index = sPlayer1;
 else
 	sprite_index = sPlayer2;
-	
+
 // Setting control binds to null first
 right = false;
 left = false;
 jump = false;
 interact = false;
-colour_switch = false;
 
 // Setting unique player colours
-if (is_player_1 == true)
-	colour_palette = ["cyan", "magenta"];
-else
-	colour_palette = ["yellow", "black"];
-
-colour_index = 0;
-current_colour = colour_palette[colour_index];
+colour_palette = ["cyan", "magenta", "yellow", "black", "white"];
+enum colour_index
+{
+	cyan,
+	magenta,
+	yellow,
+	black,
+	white
+}
+current_colour = colour_palette[colour_index.white];
+image_index = colour_index.white;
+image_speed = 0;

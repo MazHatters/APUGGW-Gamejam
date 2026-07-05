@@ -5,7 +5,6 @@ if (is_player_1 == true)
 	left = keyboard_check(vk_left);
 	jump = keyboard_check_pressed(vk_up);
 	interact = keyboard_check_pressed(vk_down);
-	colour_switch = keyboard_check_pressed(vk_control);
 }
 else if (is_player_1 == false)
 {
@@ -13,16 +12,8 @@ else if (is_player_1 == false)
 	left = keyboard_check(ord("A"));
 	jump = keyboard_check_pressed(ord("W"));
 	interact = keyboard_check_pressed(ord("S"));
-	colour_switch = keyboard_check_pressed(vk_shift);
 }
 
-// Switch colours
-if (colour_switch)
-{
-	colour_index = (colour_index + 1) % array_length(colour_palette);
-	current_colour = colour_palette[colour_index];
-	image_index = colour_index;
-}
 
 // Calculation for input direction (-1 for left, 1 for right, 0 for idle)
 var move_dir = right - left;
