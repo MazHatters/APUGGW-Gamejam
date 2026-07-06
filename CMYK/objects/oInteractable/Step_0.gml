@@ -1,22 +1,42 @@
 // Door moving execution
-if (is_door == true && is_active == true)
+if (type ==  "door")
 {
-	if (moved_x != movex)
+	if (is_active == true)
 	{
-		var step_x = sign(movex) * move_speed;
-		x += step_x;
-		moved_x += step_x;
+		if (moved_x != movex)
+		{
+			var step_x = sign(movex) * move_speed;
+			x += step_x;
+			moved_x += step_x;
+		}
+		if (moved_y != movey)
+		{
+			var step_y = sign(movey) * move_speed;
+			y += step_y;
+			moved_y += step_y;
+		}
 	}
-	if (moved_y != movey)
+	else
 	{
-		var step_y = sign(movey) * move_speed;
-		y += step_y;
-		moved_y += step_y;
+		if (moved_x != 0)
+		{
+			var step_x = sign(movex) * move_speed;
+			x -= step_x;
+			moved_x -= step_x;
+		}
+		if (moved_y != 0)
+		{
+			var step_y = sign(movey) * move_speed;
+			y -= step_y;
+			moved_y -= step_y;
+		}
 	}
 }
 
+
+
 // Platform existing execution
-if (is_platform == true)
+if (type == "platform")
 {
 	if (is_active == true)
 		image_alpha = 1;
@@ -25,13 +45,13 @@ if (is_platform == true)
 }
 
 // Colour matching box with collision and basic physics
-if (is_box == true)
+if (type == "box")
 {
 
 }
 
 // Handling laser logic, if pressure plate is no longer pressed, the laser should go back to inital position
-if (is_laser == true)
+if (type == "laser")
 {
 	if (is_active == true)
 	{
@@ -70,7 +90,7 @@ if (is_laser == true)
 }
 
 // Apply gravity only if this instance is a box
-if (is_box == true)
+if (type == "box")
 {
     // Check if there is a wall or an active platform/other box directly underneath
     var box_on_wall = place_meeting(x, y + 1, oWall);
@@ -80,7 +100,7 @@ if (is_box == true)
     if (inst_below != noone)
     {
         // Stand on platforms of the same color, or any other box
-        if ((inst_below.is_platform == true && inst_below.is_active == true && inst_below.colour_type == colour_type) || inst_below.is_box == true)
+        if ((inst_below.type == "platform" && inst_below.is_active == true && inst_below.colour_type == colour_type) || inst_below.type == "box")
         {
             box_on_floor = true;
         }
@@ -102,7 +122,7 @@ if (is_box == true)
             var check_below = instance_place(x, next_box_y, oInteractable);
             if (check_below != noone)
             {
-                if ((check_below.is_platform == true && check_below.is_active == true && check_below.colour_type == colour_type) || check_below.is_box == true)
+                if ((check_below.type == "platform" && check_below.is_active == true && check_below.colour_type == colour_type) || check_below.type == "box")
                     block_interact = true;
             }
             
@@ -120,7 +140,7 @@ if (is_box == true)
 }
 
 // Pressure plate detection execution
-if (is_pressure_plate == true)
+if (type == "pressure plate")
 {
 	var activated = false;
 
@@ -133,7 +153,7 @@ if (is_pressure_plate == true)
 	var check_box = instance_place(x, y - 1, oInteractable);
 	if (check_box != noone)
 	{
-		if (check_box.is_box == true)
+		if (check_box.type == "box")
 			activated = true;
 	}
 
@@ -149,12 +169,4 @@ if (is_pressure_plate == true)
 				is_active = false;
 		}
 	}
-
-/*
-	// Adjust image frame to visually show the plate being pressed
-	if (activated == true)
-		image_index = 1; // Pressed frame
-	else
-		image_index = 0; // Unpressed frame
-*/
 }

@@ -35,6 +35,6 @@ enum colour_index
 	black,
 	white
 }
-current_colour = colour_palette[colour_index.white];
+player_colour = colour_palette[colour_index.white];
 image_index = colour_index.white;
 image_speed = 0;

@@ -44,14 +44,14 @@ var hit_platform = false;
 var inst_h = instance_place(x + hsp, y, oInteractable);
 if (inst_h != noone)
 {
-	if (inst_h.is_platform == true && inst_h.is_active == true && inst_h.colour_type == current_colour)
+	if (inst_h.type == "platform" && inst_h.is_active == true && inst_h.colour_type == player_colour)
 		hit_platform = true;
 }
 
   // Handles if a pushable box is directly ahead of the player
 if (inst_h != noone)
 {
-	if (inst_h.is_box == true && inst_h.colour_type == current_colour)
+	if (inst_h.type == "box" && inst_h.colour_type == player_colour)
 	{
 		// Reduce player speed when pushing a heavy object
 		hsp *= 0.5; 
@@ -71,7 +71,7 @@ if (inst_h != noone)
 				var check_other_box = instance_place(next_box_x, y, oInteractable);
 				if (check_other_box != noone)
 				{
-					if (check_other_box.is_box == true)
+					if (check_other_box.type == "box")
 						hit_other_box = true;
 				}
 				
@@ -102,7 +102,7 @@ if (hit_wall || hit_platform)
 		var check_plat = instance_place(next_x, y, oInteractable);
 		if (check_plat != noone)
 		{
-			if (check_plat.is_platform == true && check_plat.is_active == true && check_plat.colour_type == current_colour)
+			if (check_plat.type == "platform" && check_plat.is_active == true && check_plat.colour_type == player_colour)
 				plat_block = true;
 		}
 		
@@ -123,7 +123,7 @@ var hit_platform_v = false;
 var inst_v = instance_place(x, y + vsp, oInteractable);
 if (inst_v != noone)
 {
-	if ((inst_v.is_platform == true && inst_v.is_active == true && inst_v.colour_type == current_colour) || (inst_v.is_box == true && inst_v.colour_type == current_colour))
+	if ((inst_v.type == "platform" && inst_v.is_active == true && inst_v.colour_type == player_colour) || (inst_v.type == "box" && inst_v.colour_type == player_colour))
 		hit_platform_v = true;
 }
 
@@ -139,7 +139,7 @@ if (hit_floor || hit_platform_v)
 		var check_plat_v = instance_place(x, next_y, oInteractable);
 		if (check_plat_v != noone)
 		{
-			if ((check_plat_v.is_platform == true && check_plat_v.is_active == true && check_plat_v.colour_type == current_colour) || (check_plat_v.is_box == true && check_plat_v.colour_type == current_colour))
+			if ((check_plat_v.type == "platform" && check_plat_v.is_active == true && check_plat_v.colour_type == player_colour) || (check_plat_v.type == "box" && check_plat_v.colour_type == player_colour))
 				plat_block_v = true;
 		}
 		
@@ -160,7 +160,7 @@ var on_platform = false;
 var inst_ground = instance_place(x, y + 1, oInteractable);
 if (inst_ground != noone)
 {
-	if ((inst_ground.is_platform == true && inst_ground.is_active == true && inst_ground.colour_type == current_colour) || (inst_ground.is_box == true && inst_ground.colour_type == current_colour))
+	if ((inst_ground.type == "platform" && inst_ground.is_active == true && inst_ground.colour_type == player_colour) || (inst_ground.type == "box" && inst_ground.colour_type == player_colour))
 		on_platform = true;
 }
 

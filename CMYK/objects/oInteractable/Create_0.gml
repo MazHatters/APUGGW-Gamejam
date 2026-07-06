@@ -1,22 +1,44 @@
+// Valid inputs for "colour_type" argument CASE SENSITIVE
+// cyan
+// magenta
+// yellow
+// black
+
+// Valid inputs for "type" argument CASE SENSITIVE
+// colour switch
+// button
+// platform
+// teleporter
+// laser
+// key
+// exit
+// box
+// pressure plate
+
+// IMPORTANT NOTE
+// only colour switch, button, platform, teleporter and box needs a colour type
+
 // Sets the sprites for the corresponding interactable
-if (is_colour_switch)
+if (type == "colour switch")
 	sprite_index = sColour_switch;
-else if (is_button)
+else if (type == "button")
 	sprite_index = sButton;
-else if (is_platform)
+else if (type == "platform")
 	sprite_index = sPlatform;
-else if (is_teleporter)
+else if (type == "teleporter")
 	sprite_index = sTeleporter;
-else if (is_laser)
+else if (type == "laser")
 	sprite_index = sLaser;
-else if (is_key)
+else if (type == "key")
 	sprite_index = sKey;
-else if (is_exit)
+else if (type == "exit")
 	sprite_index = sExit;
-else if (is_box)
+else if (type == "box")
 	sprite_index = sBox;
-else if (is_pressure_plate)
+else if (type == "pressure plate")
 	sprite_index = sPressure_plate;
+else
+	sprite_index = sFallback; // <- fallback for invalid sprite type
 
 // Sets the corresponding colours
 if (colour_type == "cyan")
@@ -28,7 +50,12 @@ else if (colour_type == "yellow")
 else if (colour_type == "black")
     image_index = 3;
 else
-    image_index = 4;
+{
+	if (sprite_index == sFallback)
+		image_index = 1; // <- fallback for invalid colour type and sprite type
+	else
+		image_index = 4; // <- fallback for invalid colour type
+}
 
 // Preventing from the frames from running
 image_speed = 0;
