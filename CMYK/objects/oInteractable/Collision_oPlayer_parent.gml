@@ -40,7 +40,7 @@ if (is_colour_switch == true)
 // Interact that scans for other interactables with the same ID to activate them
 else if (is_button == true)
 {
-	if (other.interact && other.current_colour == colour_type)
+	if (other.interact)
 	{
 		var my_id = insts_id;
 		with (oInteractable)
@@ -61,3 +61,21 @@ else if (is_teleporter == true)
 		other.y = target_y;
 	}
 }
+
+// The key that the player needs to be able to get to the next stage
+else if (is_key == true)
+{
+	other.has_key = true;
+	instance_destroy();
+}
+
+// The exit, checks wether the player who got the key, has the key, before moving them to the next stage 
+else if (is_exit == true)
+{
+	if (other.has_key == true)
+		room_goto_next();
+}
+
+// Lasers, nuff said, if player touch, room resets
+else if (is_laser == true)
+	room_restart();

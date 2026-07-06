@@ -7,8 +7,16 @@ else if (is_platform)
 	sprite_index = sPlatform;
 else if (is_teleporter)
 	sprite_index = sTeleporter;
-else
-	sprite_index = sPlaceholder;
+else if (is_laser)
+	sprite_index = sLaser;
+else if (is_key)
+	sprite_index = sKey;
+else if (is_exit)
+	sprite_index = sExit;
+else if (is_box)
+	sprite_index = sBox;
+else if (is_pressure_plate)
+	sprite_index = sPressure_plate;
 
 // Sets the corresponding colours
 if (colour_type == "cyan")

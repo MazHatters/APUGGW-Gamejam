@@ -23,3 +23,9 @@ if (is_platform == true)
 	else
 		image_alpha = 0.5;
 }
+
+// Colour matching box with collision and basic physics
+if (is_box == true)
+{
+	// TODO: Implement box physics
+}
