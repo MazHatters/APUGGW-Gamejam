@@ -38,10 +38,12 @@
     {"id":{"name":"obj_settings","path":"objects/obj_settings/obj_settings.yy",},},
     {"id":{"name":"oController","path":"objects/oController/oController.yy",},},
     {"id":{"name":"oInteractable","path":"objects/oInteractable/oInteractable.yy",},},
+    {"id":{"name":"oKill_box","path":"objects/oKill_box/oKill_box.yy",},},
     {"id":{"name":"oPlayer_parent","path":"objects/oPlayer_parent/oPlayer_parent.yy",},},
     {"id":{"name":"oWall","path":"objects/oWall/oWall.yy",},},
     {"id":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
-    {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
+    {"id":{"name":"tut_1","path":"rooms/tut_1/tut_1.yy",},},
+    {"id":{"name":"ssIs_solid_at","path":"scripts/ssIs_solid_at/ssIs_solid_at.yy",},},
     {"id":{"name":"sBox","path":"sprites/sBox/sBox.yy",},},
     {"id":{"name":"sButton","path":"sprites/sButton/sButton.yy",},},
     {"id":{"name":"sColour_switch","path":"sprites/sColour_switch/sColour_switch.yy",},},
@@ -63,7 +65,7 @@
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
     {"roomId":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
-    {"roomId":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
+    {"roomId":{"name":"tut_1","path":"rooms/tut_1/tut_1.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

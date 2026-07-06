@@ -14,6 +14,7 @@
 // exit
 // box
 // pressure plate
+// door
 
 // IMPORTANT NOTE
 // only colour switch, button, platform, teleporter and box needs a colour type
@@ -37,6 +38,8 @@ else if (type == "box")
 	sprite_index = sBox;
 else if (type == "pressure plate")
 	sprite_index = sPressure_plate;
+else if (type == "door")
+	sprite_index = sDoor;
 else
 	sprite_index = sFallback; // <- fallback for invalid sprite type
 
@@ -72,7 +75,7 @@ moved_y = 0;	// <- How far the door has moved vertically
 move_speed = 2;	// <- How fast the door should move (how many pixels per frame)
 
 // Initialising IDs for platforms, doors, buttons, pressure plates and lasers
-insts_id = 0;
+inst_id = 0;
 is_active = false;
 was_activated = false;
 

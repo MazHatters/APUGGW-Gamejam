@@ -33,21 +33,13 @@ if (type ==  "door")
 	}
 }
 
-
-
 // Platform existing execution
 if (type == "platform")
 {
 	if (is_active == true)
 		image_alpha = 1;
 	else
-		image_alpha = 0.5;
-}
-
-// Colour matching box with collision and basic physics
-if (type == "box")
-{
-
+		image_alpha = 0;
 }
 
 // Handling laser logic, if pressure plate is no longer pressed, the laser should go back to inital position
@@ -158,10 +150,10 @@ if (type == "pressure plate")
 	}
 
 	// Broadcast the active state to all corresponding interactables with the same ID
-	var my_id = insts_id;
+	var my_id = inst_id;
 	with (oInteractable)
 	{
-		if (insts_id == my_id)
+		if (inst_id == my_id)
 		{
 			if (activated == true)
 				is_active = true;

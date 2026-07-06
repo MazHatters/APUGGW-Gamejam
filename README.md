@@ -7,6 +7,8 @@
 -A key object [DONE]
 -Awaiting for sprites to test everything
 -Build tutorial levels 1-3
+-Need to set invis teleporter to different parts of the map in the last level
+
 
 ~~~Bugs~~~
 -If a player pushes the bottom box of a stacked box, the box falls into the player

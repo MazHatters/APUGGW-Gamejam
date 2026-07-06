@@ -42,19 +42,16 @@ else if (type == "button")
 {
 	if (other.interact)
 	{
-		var my_id = insts_id;
+		var my_id = inst_id;
 		with (oInteractable)
 		{
-			if (insts_id == my_id)
+			if (inst_id == my_id)
 			{
-				// This basically makes the corresponding door, laser or platform activate/deactivate
 				if (is_active == false)
 					is_active = true;
-				else if (is_active == true)
-					is_active = false;
 			}
 		}
-		//image_index = 4;
+		//image_index = 4; // <- Visually changes to show that it is a one time use button
 	}
 }
 
@@ -79,7 +76,7 @@ else if (type == "key")
 else if (type == "exit")
 {
 	if (other.has_key == true)
-		room_goto_next();
+		room_restart();
 }
 
 // Lasers, nuff said, if player touch, room resets
