@@ -46,9 +46,15 @@ else if (is_button == true)
 		with (oInteractable)
 		{
 			if (insts_id == my_id)
-				is_active = true;
+			{
+				// This basically makes the corresponding door, laser or platform activate/deactivate
+				if (is_active == false)
+					is_active = true;
+				else if (is_active == true)
+					is_active = false;
+			}
 		}
-		image_index = 4;
+		//image_index = 4;
 	}
 }
 
@@ -79,3 +85,12 @@ else if (is_exit == true)
 // Lasers, nuff said, if player touch, room resets
 else if (is_laser == true)
 	room_restart();
+
+// Box, if the player is the same colour as the box, set the collision flag for the box to be true
+else if (is_box == true)
+{
+	if (other.current_colour == colour_type)
+		collide = true;
+	else
+		collide = false;
+}

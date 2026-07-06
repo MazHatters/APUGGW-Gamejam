@@ -48,6 +48,48 @@ if (inst_h != noone)
 		hit_platform = true;
 }
 
+  // Handles if a pushable box is directly ahead of the player
+if (inst_h != noone)
+{
+	if (inst_h.is_box == true && inst_h.colour_type == current_colour)
+	{
+		// Reduce player speed when pushing a heavy object
+		hsp *= 0.5; 
+		
+		// Move the box 1 pixel at a time, checking if the box hits a wall
+		with (inst_h)
+		{
+			var push_dir = sign(other.hsp);
+			var pixels_to_push = abs(other.hsp);
+			
+			while (pixels_to_push > 0)
+			{
+				var next_box_x = x + push_dir;
+				var hit_wall_box = place_meeting(next_box_x, y, oWall);
+				var hit_other_box = false;
+				
+				var check_other_box = instance_place(next_box_x, y, oInteractable);
+				if (check_other_box != noone)
+				{
+					if (check_other_box.is_box == true)
+						hit_other_box = true;
+				}
+				
+				if (!hit_wall_box && !hit_other_box)
+				{
+					x += push_dir;
+					pixels_to_push -= 1;
+				}
+				else
+				{
+					other.hsp = 0; // Box hit a wall, kill player speed
+					break;
+				}
+			}
+		}
+	}
+}
+
   // If hit_wall or hit_platform is true, commit pixel snapping
 if (hit_wall || hit_platform)
 {
@@ -77,15 +119,15 @@ x += hsp;
 var hit_floor = place_meeting(x, y + vsp, oWall);
 var hit_platform_v = false;
 
-  // Handles if the platform is active and the player is in the same colour
+    // Handles if the platform is active and the player is in the same colour
 var inst_v = instance_place(x, y + vsp, oInteractable);
 if (inst_v != noone)
 {
-	if (inst_v.is_platform == true && inst_v.is_active == true && inst_v.colour_type == current_colour)
+	if ((inst_v.is_platform == true && inst_v.is_active == true && inst_v.colour_type == current_colour) || (inst_v.is_box == true && inst_v.colour_type == current_colour))
 		hit_platform_v = true;
 }
 
-  // If hit_floor or hit_platform_v is true, do pixel snapping
+    // If hit_floor or hit_platform_v is true, do pixel snapping
 if (hit_floor || hit_platform_v)
 {
 	while (true)
@@ -97,7 +139,7 @@ if (hit_floor || hit_platform_v)
 		var check_plat_v = instance_place(x, next_y, oInteractable);
 		if (check_plat_v != noone)
 		{
-			if (check_plat_v.is_platform == true && check_plat_v.is_active == true && check_plat_v.colour_type == current_colour)
+			if ((check_plat_v.is_platform == true && check_plat_v.is_active == true && check_plat_v.colour_type == current_colour) || (check_plat_v.is_box == true && check_plat_v.colour_type == current_colour))
 				plat_block_v = true;
 		}
 		
@@ -118,7 +160,7 @@ var on_platform = false;
 var inst_ground = instance_place(x, y + 1, oInteractable);
 if (inst_ground != noone)
 {
-	if (inst_ground.is_platform == true && inst_ground.is_active == true && inst_ground.colour_type == current_colour)
+	if ((inst_ground.is_platform == true && inst_ground.is_active == true && inst_ground.colour_type == current_colour) || (inst_ground.is_box == true && inst_ground.colour_type == current_colour))
 		on_platform = true;
 }
 

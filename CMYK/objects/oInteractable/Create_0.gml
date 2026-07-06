@@ -37,7 +37,7 @@ image_speed = 0;
 target_x = 0;
 target_y = 0;
 
-// Initialising hthe vars for the doors to move
+// Initialising the vars for the doors and lasers to move
 movex = 0;		// <- How far the door should move horizontally
 movey = 0;		// <- How far the door should move vertically
 moved_x = 0;	// <- How far the door has moved horizontally
@@ -47,3 +47,7 @@ move_speed = 2;	// <- How fast the door should move (how many pixels per frame)
 // Initialising IDs for platforms, doors, buttons, pressure plates and lasers
 insts_id = 0;
 is_active = false;
+was_activated = false;
+
+// Collision flag for the box
+collide = false;
