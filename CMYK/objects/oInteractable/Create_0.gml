@@ -42,8 +42,8 @@ movex = 0;		// <- How far the door should move horizontally
 movey = 0;		// <- How far the door should move vertically
 moved_x = 0;	// <- How far the door has moved horizontally
 moved_y = 0;	// <- How far the door has moved vertically
-move_speed = 2;	// <- How much the door should move (how many pixels per frame)
+move_speed = 2;	// <- How fast the door should move (how many pixels per frame)
 
-// Initialising IDs for platforms and doors
+// Initialising IDs for platforms, doors, buttons, pressure plates and lasers
 insts_id = 0;
 is_active = false;
