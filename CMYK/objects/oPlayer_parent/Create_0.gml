@@ -4,9 +4,9 @@
 // player_colour	<- The starting colour for the player, must be set manually in the room, otherwise the default will be white
 
 // Movement params
-max_speed = 5;		// <- Max player speed
-accel = 0.6;		// <- Player accelaration rate
-friction_val = 0.4;	// <- How much you want the player to slow down when you stop moving
+max_speed = 7;		// <- Max player speed
+accel = 0.7;		// <- Player accelaration rate
+friction_val = 0.5;	// <- How much you want the player to slow down when you stop moving
 grav = 0.3;			// <- Gravity 
 jump_vel = -6.5;
 
@@ -31,47 +31,164 @@ left = false;
 jump = false;
 interact = false;
 
-// Setting unique player colours
-colour_palette = ["cyan", "magenta", "yellow", "black", "white"];
-enum colour_index
-{
-	cyan,
-	magenta,
-	yellow,
-	black,
-	white
-}
-
 switch (player_colour)
 {
 	case "cyan":
 	{
-		current_colour = colour_palette[colour_index.cyan];
-		image_index = colour_index.cyan;
+		if (is_player_1 == true)
+			sprite_index = sMouse_idle_cyan;
+		else
+			sprite_index = sRat_idle_cyan;
+		current_colour = "cyan";
 		break;
 	}
 	case "magenta":
 	{
-		current_colour = colour_palette[colour_index.magenta];
-		image_index = colour_index.magenta;
+		if (is_player_1 == true)
+			sprite_index = sMouse_idle_magenta;
+		else
+			sprite_index = sRat_idle_magenta;
+		current_colour = "magenta";
 		break;
 	}
 	case "yellow":
 	{
-		current_colour = colour_palette[colour_index.yellow];
-		image_index = colour_index.yellow;
+		if (is_player_1 == true)
+			sprite_index = sMouse_idle_yellow;
+		else
+			sprite_index = sRat_idle_yellow;
+		current_colour = "yellow";
 		break;
 	}
 	case "black":
 	{
-		current_colour = colour_palette[colour_index.black];
-		image_index = colour_index.black;
+		if (is_player_1 == true)
+			sprite_index = sMouse_idle_black;
+		else
+			sprite_index = sRat_idle_black;
+		current_colour = "black";
 		break;
 	}
 	default:
 	{
-		current_colour = colour_palette[colour_index.white];
-		image_index = colour_index.white;
+		if (is_player_1 == true)
+			sprite_index = sPlayer1;
+		else
+			sprite_index = sPlayer2;
+		current_colour = "invalid";
 		break;
 	}
 }
+
+// Method function for step event state machine
+update_player_sprite = function(_state)
+{
+	switch (player_colour)
+	{
+		case "cyan":
+		{
+			current_colour = "cyan";
+			if (_state == "idle")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_idle_cyan;
+				else sprite_index = sRat_idle_cyan;
+			}
+			else if (_state == "walk")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_walk_cyan;
+				else sprite_index = sRat_walk_cyan;
+			}
+			else if (_state == "jump")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_jump_cyan;
+				else sprite_index = sRat_jump_cyan;
+			}
+			break;
+		}
+		case "magenta":
+		{
+			current_colour = "magenta";
+			if (_state == "idle")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_idle_magenta;
+				else sprite_index = sRat_idle_magenta;
+			}
+			else if (_state == "walk")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_walk_magenta;
+				else sprite_index = sRat_walk_magenta;
+			}
+			else if (_state == "jump")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_jump_magenta;
+				else sprite_index = sRat_jump_magenta;
+			}
+			break;
+		}
+		case "yellow":
+		{
+			current_colour = "yellow";
+			if (_state == "idle")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_idle_yellow;
+				else sprite_index = sRat_idle_yellow;
+			}
+			else if (_state == "walk")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_walk_yellow;
+				else sprite_index = sRat_walk_yellow;
+			}
+			else if (_state == "jump")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_jump_yellow;
+				else sprite_index = sRat_jump_yellow;
+			}
+			break;
+		}
+		case "black":
+		{
+			current_colour = "black";
+			if (_state == "idle")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_idle_black;
+				else sprite_index = sRat_idle_black;
+			}
+			else if (_state == "walk")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_walk_black;
+				else sprite_index = sRat_walk_black;
+			}
+			else if (_state == "jump")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_jump_black;
+				else sprite_index = sRat_jump_black;
+			}
+			break;
+		}
+		default:
+		{
+			current_colour = "white";
+			if (_state == "idle")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_idle_default;
+				else sprite_index = sRat_idle_default;
+			}
+			else if (_state == "walk")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_walk_default;
+				else sprite_index = sRat_walk_default;
+			}
+			else if (_state == "jump")
+			{
+				if (is_player_1 == true) sprite_index = sMouse_jump_default;
+				else sprite_index = sRat_jump_default;
+			}
+			break;
+		}
+	}
+}
+
+// Engine configuration
+state = "idle";
+facing = 1;
+image_speed = 1;

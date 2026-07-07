@@ -3,35 +3,44 @@ if (type == "colour switch")
 {
 	switch (colour_type)
 	{
-		// Cyan colour
 		case "cyan":
 		{
-			other.player_colour = other.colour_palette[colour_index.cyan];
-			other.image_index = colour_index.cyan;
+			if (other.is_player_1 == true)
+				other.sprite_index = sMouse_idle_cyan;
+			else
+				other.sprite_index = sRat_idle_cyan;
+			other.player_colour = colour_type;
+			other.current_colour = colour_type;
 			break;
 		}
-		
-		// Magenta colour
 		case "magenta":
 		{
-			other.player_colour = other.colour_palette[colour_index.magenta];
-			other.image_index = colour_index.magenta;
+			if (other.is_player_1 == true)
+				other.sprite_index = sMouse_idle_magenta;
+			else
+				other.sprite_index = sRat_idle_magenta;
+			other.player_colour = colour_type;
+			other.current_colour = colour_type;
 			break;
 		}
-		
-		// Yellow colour
 		case "yellow":
 		{
-			other.player_colour = other.colour_palette[colour_index.yellow];
-			other.image_index = colour_index.yellow;
+			if (other.is_player_1 == true)
+				other.sprite_index = sMouse_idle_yellow;
+			else
+				other.sprite_index = sRat_idle_yellow;
+			other.player_colour = colour_type;
+			other.current_colour = colour_type;
 			break;
 		}
-		
-		// Black colour
 		case "black":
 		{
-			other.player_colour = other.colour_palette[colour_index.black];
-			other.image_index = colour_index.black;
+			if (other.is_player_1 == true)
+				other.sprite_index = sMouse_idle_black;
+			else
+				other.sprite_index = sRat_idle_black;
+			other.player_colour = colour_type;
+			other.current_colour = colour_type;
 			break;
 		}
 	}

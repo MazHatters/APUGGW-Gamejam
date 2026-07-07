@@ -33,8 +33,8 @@
   ],
   "name":"rm_menu",
   "parent":{
-    "name":"CMYK",
-    "path":"CMYK.yyp",
+    "name":"Rooms",
+    "path":"folders/Rooms.yy",
   },
   "parentRoom":null,
   "physicsSettings":{
