@@ -4,9 +4,9 @@
 // player_colour	<- The starting colour for the player, must be set manually in the room, otherwise the default will be white
 
 // Movement params
-max_speed = 5;		// <- Max player speed
-accel = 0.6;		// <- Player accelaration rate
-friction_val = 0.4;	// <- How much you want the player to slow down when you stop moving
+max_speed = 7;		// <- Max player speed
+accel = 0.7;		// <- Player accelaration rate
+friction_val = 0.5;	// <- How much you want the player to slow down when you stop moving
 grav = 0.3;			// <- Gravity 
 jump_vel = -6.5;
 

@@ -9,7 +9,8 @@ if (type == "colour switch")
 				other.sprite_index = sMouse_idle_cyan;
 			else
 				other.sprite_index = sRat_idle_cyan;
-			other.current_colour = "cyan";
+			other.player_colour = colour_type;
+			other.current_colour = colour_type;
 			break;
 		}
 		case "magenta":
@@ -18,7 +19,8 @@ if (type == "colour switch")
 				other.sprite_index = sMouse_idle_magenta;
 			else
 				other.sprite_index = sRat_idle_magenta;
-			other.current_colour = "magenta";
+			other.player_colour = colour_type;
+			other.current_colour = colour_type;
 			break;
 		}
 		case "yellow":
@@ -27,7 +29,8 @@ if (type == "colour switch")
 				other.sprite_index = sMouse_idle_yellow;
 			else
 				other.sprite_index = sRat_idle_yellow;
-			other.current_colour = "yellow";
+			other.player_colour = colour_type;
+			other.current_colour = colour_type;
 			break;
 		}
 		case "black":
@@ -36,7 +39,8 @@ if (type == "colour switch")
 				other.sprite_index = sMouse_idle_black;
 			else
 				other.sprite_index = sRat_idle_black;
-			other.current_colour = "black";
+			other.player_colour = colour_type;
+			other.current_colour = colour_type;
 			break;
 		}
 	}

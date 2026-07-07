@@ -40,10 +40,10 @@ var inst_h = instance_place(x + hsp, y, oInteractable);
 
 // Doors act exactly like oWall, platforms require colour and active checks
 var hit_wall = place_meeting(x + hsp, y, oWall) || (inst_h != noone && inst_h.type == "door");
-var hit_platform = (inst_h != noone && inst_h.type == "platform" && inst_h.is_active == true && inst_h.colour_type == player_colour);
+var hit_platform = (inst_h != noone && inst_h.type == "platform" && inst_h.is_active == true && inst_h.colour_type == current_colour);
 
 // Pushable box interaction
-if (inst_h != noone && inst_h.type == "box" && inst_h.colour_type == player_colour)
+if (inst_h != noone && inst_h.type == "box" && inst_h.colour_type == current_colour)
 {
 	hsp *= 0.5; 
 	with (inst_h)
@@ -80,7 +80,7 @@ if (hit_wall || hit_platform)
 		var check_plat = instance_place(next_x, y, oInteractable);
 		
 		var wall_block = place_meeting(next_x, y, oWall) || (check_plat != noone && check_plat.type == "door");
-		var plat_block = (check_plat != noone && check_plat.type == "platform" && check_plat.is_active == true && check_plat.colour_type == player_colour);
+		var plat_block = (check_plat != noone && check_plat.type == "platform" && check_plat.is_active == true && check_plat.colour_type == current_colour);
 		
 		if (!wall_block && !plat_block)
 			x = next_x;
@@ -95,7 +95,7 @@ x += hsp;
 var inst_v = instance_place(x, y + vsp, oInteractable);
 
 var hit_floor = place_meeting(x, y + vsp, oWall) || (inst_v != noone && inst_v.type == "door");
-var hit_platform_v = (inst_v != noone && ((inst_v.type == "platform" && inst_v.is_active == true && inst_v.colour_type == player_colour) || (inst_v.type == "box" && inst_v.colour_type == player_colour)));
+var hit_platform_v = (inst_v != noone && ((inst_v.type == "platform" && inst_v.is_active == true && inst_v.colour_type == current_colour) || (inst_v.type == "box" && inst_v.colour_type == current_colour)));
 
 // Vertical pixel snapping
 if (hit_floor || hit_platform_v)
@@ -106,7 +106,7 @@ if (hit_floor || hit_platform_v)
 		var check_plat_v = instance_place(x, next_y, oInteractable);
 		
 		var wall_block_v = place_meeting(x, next_y, oWall) || (check_plat_v != noone && check_plat_v.type == "door");
-		var plat_block_v = (check_plat_v != noone && ((check_plat_v.type == "platform" && check_plat_v.is_active == true && check_plat_v.colour_type == player_colour) || (check_plat_v.type == "box" && check_plat_v.colour_type == player_colour)));
+		var plat_block_v = (check_plat_v != noone && ((check_plat_v.type == "platform" && check_plat_v.is_active == true && check_plat_v.colour_type == current_colour) || (check_plat_v.type == "box" && check_plat_v.colour_type == current_colour)));
 		
 		if (!wall_block_v && !plat_block_v)
 			y = next_y;
@@ -121,7 +121,7 @@ y += vsp;
 var inst_ground = instance_place(x, y + 1, oInteractable);
 
 var on_wall = place_meeting(x, y + 1, oWall) || (inst_ground != noone && inst_ground.type == "door");
-var on_platform = (inst_ground != noone && ((inst_ground.type == "platform" && inst_ground.is_active == true && inst_ground.colour_type == player_colour) || (inst_ground.type == "box" && inst_ground.colour_type == player_colour)));
+var on_platform = (inst_ground != noone && ((inst_ground.type == "platform" && inst_ground.is_active == true && inst_ground.colour_type == current_colour) || (inst_ground.type == "box" && inst_ground.colour_type == current_colour)));
 var is_grounded = on_wall || on_platform;
 
 // Coyote timer management
