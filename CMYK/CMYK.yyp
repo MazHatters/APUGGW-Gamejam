@@ -43,6 +43,7 @@
     {"id":{"name":"oWall","path":"objects/oWall/oWall.yy",},},
     {"id":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
     {"id":{"name":"tut_1","path":"rooms/tut_1/tut_1.yy",},},
+    {"id":{"name":"tut_2","path":"rooms/tut_2/tut_2.yy",},},
     {"id":{"name":"ssIs_solid_at","path":"scripts/ssIs_solid_at/ssIs_solid_at.yy",},},
     {"id":{"name":"sBox","path":"sprites/sBox/sBox.yy",},},
     {"id":{"name":"sButton","path":"sprites/sButton/sButton.yy",},},
@@ -66,6 +67,7 @@
   "RoomOrderNodes":[
     {"roomId":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
     {"roomId":{"name":"tut_1","path":"rooms/tut_1/tut_1.yy",},},
+    {"roomId":{"name":"tut_2","path":"rooms/tut_2/tut_2.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

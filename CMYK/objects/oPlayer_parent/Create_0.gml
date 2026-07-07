@@ -1,6 +1,11 @@
+// Variables
+// is_player_1		<- A boolean flag for wether it is player 1 or player 2
+// has_key			<- Boolean that auto triggers if the player touches the key
+// player_colour	<- The starting colour for the player, must be set manually in the room, otherwise the default will be white
+
 // Movement params
-max_speed = 4;		// <- Max player speed
-accel = 0.3;		// <- Player accelaration rate
+max_speed = 5;		// <- Max player speed
+accel = 0.6;		// <- Player accelaration rate
 friction_val = 0.4;	// <- How much you want the player to slow down when you stop moving
 grav = 0.3;			// <- Gravity 
 jump_vel = -6.5;
@@ -19,13 +24,14 @@ if (is_player_1 == true)
 else
 	sprite_index = sPlayer2;
 image_speed = 0;
+
 // Setting control binds to null first
 right = false;
 left = false;
 jump = false;
 interact = false;
 
-// Setting player starting colour
+// Setting unique player colours
 colour_palette = ["cyan", "magenta", "yellow", "black", "white"];
 enum colour_index
 {
@@ -33,26 +39,39 @@ enum colour_index
 	magenta,
 	yellow,
 	black,
-	white // <- fallback colour
+	white
 }
 
-if (starting_colour == "cyan")
+switch (player_colour)
 {
-	player_colour = colour_palette[colour_index.cyan];
-	image_index = colour_index.cyan;
-}
-else if (starting_colour == "magenta")
-{
-	player_colour = colour_palette[colour_index.magenta];
-	image_index = colour_index.magenta;
-}
-else if (starting_colour == "yellow")
-{
-	player_colour = colour_palette[colour_index.yellow];
-	image_index = colour_index.yellow;
-}
-else if (starting_colour == "black")
-{
-	player_colour = colour_palette[colour_index.black];
-	image_index = colour_index.black;
+	case "cyan":
+	{
+		current_colour = colour_palette[colour_index.cyan];
+		image_index = colour_index.cyan;
+		break;
+	}
+	case "magenta":
+	{
+		current_colour = colour_palette[colour_index.magenta];
+		image_index = colour_index.magenta;
+		break;
+	}
+	case "yellow":
+	{
+		current_colour = colour_palette[colour_index.yellow];
+		image_index = colour_index.yellow;
+		break;
+	}
+	case "black":
+	{
+		current_colour = colour_palette[colour_index.black];
+		image_index = colour_index.black;
+		break;
+	}
+	default:
+	{
+		current_colour = colour_palette[colour_index.white];
+		image_index = colour_index.white;
+		break;
+	}
 }
