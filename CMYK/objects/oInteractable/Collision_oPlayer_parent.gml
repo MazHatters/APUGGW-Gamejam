@@ -1,12 +1,12 @@
 // Interact that changes player colour
-if (is_colour_switch == true)
+if (type == "colour switch")
 {
 	switch (colour_type)
 	{
 		// Cyan colour
 		case "cyan":
 		{
-			other.current_colour = other.colour_palette[colour_index.cyan];
+			other.player_colour = other.colour_palette[colour_index.cyan];
 			other.image_index = colour_index.cyan;
 			break;
 		}
@@ -14,7 +14,7 @@ if (is_colour_switch == true)
 		// Magenta colour
 		case "magenta":
 		{
-			other.current_colour = other.colour_palette[colour_index.magenta];
+			other.player_colour = other.colour_palette[colour_index.magenta];
 			other.image_index = colour_index.magenta;
 			break;
 		}
@@ -22,7 +22,7 @@ if (is_colour_switch == true)
 		// Yellow colour
 		case "yellow":
 		{
-			other.current_colour = other.colour_palette[colour_index.yellow];
+			other.player_colour = other.colour_palette[colour_index.yellow];
 			other.image_index = colour_index.yellow;
 			break;
 		}
@@ -30,7 +30,7 @@ if (is_colour_switch == true)
 		// Black colour
 		case "black":
 		{
-			other.current_colour = other.colour_palette[colour_index.black];
+			other.player_colour = other.colour_palette[colour_index.black];
 			other.image_index = colour_index.black;
 			break;
 		}
@@ -38,26 +38,56 @@ if (is_colour_switch == true)
 }
 
 // Interact that scans for other interactables with the same ID to activate them
-else if (is_button == true)
+else if (type == "button")
 {
-	if (other.interact && other.current_colour == colour_type)
+	if (other.interact)
 	{
-		var my_id = insts_id;
+		var my_id = inst_id;
 		with (oInteractable)
 		{
-			if (insts_id == my_id)
-				is_active = true;
+			if (inst_id == my_id)
+			{
+				if (is_active == false)
+					is_active = true;
+			}
 		}
-		image_index = 4;
+		//image_index = 4; // <- Visually changes to show that it is a one time use button
 	}
 }
 
 // Interactable that teleports the player to target coordinates
-else if (is_teleporter == true)
+else if (type == "teleporter")
 {
-	if (other.current_colour == colour_type)
+	if (other.player_colour == colour_type)
 	{
 		other.x = target_x;
 		other.y = target_y;
 	}
+}
+
+// The key that the player needs to be able to get to the next stage
+else if (type == "key")
+{
+	other.has_key = true;
+	instance_destroy();
+}
+
+// The exit, checks wether the player who got the key, has the key, before moving them to the next stage 
+else if (type == "exit")
+{
+	if (other.has_key == true)
+		room_restart();
+}
+
+// Lasers, nuff said, if player touch, room resets
+else if (type == "laser")
+	room_restart();
+
+// Box, if the player is the same colour as the box, set the collision flag for the box to be true
+else if (type == "box")
+{
+	if (other.player_colour == colour_type)
+		collide = true;
+	else
+		collide = false;
 }

@@ -1,14 +1,47 @@
+// Valid inputs for "colour_type" argument CASE SENSITIVE
+// cyan
+// magenta
+// yellow
+// black
+
+// Valid inputs for "type" argument CASE SENSITIVE
+// colour switch
+// button
+// platform
+// teleporter
+// laser
+// key
+// exit
+// box
+// pressure plate
+// door
+
+// IMPORTANT NOTE
+// only colour switch, button, platform, teleporter and box needs a colour type
+
 // Sets the sprites for the corresponding interactable
-if (is_colour_switch)
+if (type == "colour switch")
 	sprite_index = sColour_switch;
-else if (is_button)
+else if (type == "button")
 	sprite_index = sButton;
-else if (is_platform)
+else if (type == "platform")
 	sprite_index = sPlatform;
-else if (is_teleporter)
+else if (type == "teleporter")
 	sprite_index = sTeleporter;
+else if (type == "laser")
+	sprite_index = sLaser;
+else if (type == "key")
+	sprite_index = sKey;
+else if (type == "exit")
+	sprite_index = sExit;
+else if (type == "box")
+	sprite_index = sBox;
+else if (type == "pressure plate")
+	sprite_index = sPressure_plate;
+else if (type == "door")
+	sprite_index = sDoor;
 else
-	sprite_index = sPlaceholder;
+	sprite_index = sFallback; // <- fallback for invalid sprite type
 
 // Sets the corresponding colours
 if (colour_type == "cyan")
@@ -20,7 +53,12 @@ else if (colour_type == "yellow")
 else if (colour_type == "black")
     image_index = 3;
 else
-    image_index = 4;
+{
+	if (sprite_index == sFallback)
+		image_index = 1; // <- fallback for invalid colour type and sprite type
+	else
+		image_index = 4; // <- fallback for invalid colour type
+}
 
 // Preventing from the frames from running
 image_speed = 0;
@@ -29,13 +67,17 @@ image_speed = 0;
 target_x = 0;
 target_y = 0;
 
-// Initialising hthe vars for the doors to move
+// Initialising the vars for the doors and lasers to move
 movex = 0;		// <- How far the door should move horizontally
 movey = 0;		// <- How far the door should move vertically
 moved_x = 0;	// <- How far the door has moved horizontally
 moved_y = 0;	// <- How far the door has moved vertically
-move_speed = 2;	// <- How much the door should move (how many pixels per frame)
+move_speed = 2;	// <- How fast the door should move (how many pixels per frame)
 
-// Initialising IDs for platforms and doors
-insts_id = 0;
+// Initialising IDs for platforms, doors, buttons, pressure plates and lasers
+inst_id = 0;
 is_active = false;
+was_activated = false;
+
+// Collision flag for the box
+collide = false;

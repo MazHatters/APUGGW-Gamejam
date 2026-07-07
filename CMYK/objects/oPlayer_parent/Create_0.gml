@@ -1,6 +1,6 @@
 // Movement params
-max_speed = 7;		// <- Max player speed
-accel = 0.7;		// <- Player accelaration rate
+max_speed = 4;		// <- Max player speed
+accel = 0.3;		// <- Player accelaration rate
 friction_val = 0.4;	// <- How much you want the player to slow down when you stop moving
 grav = 0.3;			// <- Gravity 
 jump_vel = -6.5;
@@ -18,14 +18,14 @@ if (is_player_1 == true)
 	sprite_index = sPlayer1;
 else
 	sprite_index = sPlayer2;
-
+image_speed = 0;
 // Setting control binds to null first
 right = false;
 left = false;
 jump = false;
 interact = false;
 
-// Setting unique player colours
+// Setting player starting colour
 colour_palette = ["cyan", "magenta", "yellow", "black", "white"];
 enum colour_index
 {
@@ -33,8 +33,26 @@ enum colour_index
 	magenta,
 	yellow,
 	black,
-	white
+	white // <- fallback colour
 }
-current_colour = colour_palette[colour_index.white];
-image_index = colour_index.white;
-image_speed = 0;
+
+if (starting_colour == "cyan")
+{
+	player_colour = colour_palette[colour_index.cyan];
+	image_index = colour_index.cyan;
+}
+else if (starting_colour == "magenta")
+{
+	player_colour = colour_palette[colour_index.magenta];
+	image_index = colour_index.magenta;
+}
+else if (starting_colour == "yellow")
+{
+	player_colour = colour_palette[colour_index.yellow];
+	image_index = colour_index.yellow;
+}
+else if (starting_colour == "black")
+{
+	player_colour = colour_palette[colour_index.black];
+	image_index = colour_index.black;
+}

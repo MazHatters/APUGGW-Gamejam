@@ -14,7 +14,6 @@ else if (is_player_1 == false)
 	interact = keyboard_check_pressed(ord("S"));
 }
 
-
 // Calculation for input direction (-1 for left, 1 for right, 0 for idle)
 var move_dir = right - left;
 
@@ -37,32 +36,51 @@ else
 }
 
 // Horizontal collision
-var hit_wall = place_meeting(x + hsp, y, oWall);
-var hit_platform = false;
-
-  // Handles if the platform is active and the player is in the same colour
 var inst_h = instance_place(x + hsp, y, oInteractable);
-if (inst_h != noone)
+
+// Doors act exactly like oWall, platforms require colour and active checks
+var hit_wall = place_meeting(x + hsp, y, oWall) || (inst_h != noone && inst_h.type == "door");
+var hit_platform = (inst_h != noone && inst_h.type == "platform" && inst_h.is_active == true && inst_h.colour_type == player_colour);
+
+// Pushable box interaction
+if (inst_h != noone && inst_h.type == "box" && inst_h.colour_type == player_colour)
 {
-	if (inst_h.is_platform == true && inst_h.is_active == true && inst_h.colour_type == current_colour)
-		hit_platform = true;
+	hsp *= 0.5; 
+	with (inst_h)
+	{
+		var push_dir = sign(other.hsp);
+		var pixels_to_push = abs(other.hsp);
+		
+		while (pixels_to_push > 0)
+		{
+			var check_other = instance_place(x + push_dir, y, oInteractable);
+			var box_blocked = place_meeting(x + push_dir, y, oWall) || 
+			                  (check_other != noone && (check_other.type == "door" || check_other.type == "box"));
+			
+			if (!box_blocked)
+			{
+				x += push_dir;
+				pixels_to_push -= 1;
+			}
+			else
+			{
+				other.hsp = 0;
+				break;
+			}
+		}
+	}
 }
 
-  // If hit_wall or hit_platform is true, commit pixel snapping
+// Horizontal pixel snapping
 if (hit_wall || hit_platform)
 {
 	while (true)
 	{
 		var next_x = x + sign(hsp);
-		var wall_block = place_meeting(next_x, y, oWall);
-		var plat_block = false;
-		
 		var check_plat = instance_place(next_x, y, oInteractable);
-		if (check_plat != noone)
-		{
-			if (check_plat.is_platform == true && check_plat.is_active == true && check_plat.colour_type == current_colour)
-				plat_block = true;
-		}
+		
+		var wall_block = place_meeting(next_x, y, oWall) || (check_plat != noone && check_plat.type == "door");
+		var plat_block = (check_plat != noone && check_plat.type == "platform" && check_plat.is_active == true && check_plat.colour_type == player_colour);
 		
 		if (!wall_block && !plat_block)
 			x = next_x;
@@ -74,32 +92,21 @@ if (hit_wall || hit_platform)
 x += hsp;
 
 // Vertical collision
-var hit_floor = place_meeting(x, y + vsp, oWall);
-var hit_platform_v = false;
-
-  // Handles if the platform is active and the player is in the same colour
 var inst_v = instance_place(x, y + vsp, oInteractable);
-if (inst_v != noone)
-{
-	if (inst_v.is_platform == true && inst_v.is_active == true && inst_v.colour_type == current_colour)
-		hit_platform_v = true;
-}
 
-  // If hit_floor or hit_platform_v is true, do pixel snapping
+var hit_floor = place_meeting(x, y + vsp, oWall) || (inst_v != noone && inst_v.type == "door");
+var hit_platform_v = (inst_v != noone && ((inst_v.type == "platform" && inst_v.is_active == true && inst_v.colour_type == player_colour) || (inst_v.type == "box" && inst_v.colour_type == player_colour)));
+
+// Vertical pixel snapping
 if (hit_floor || hit_platform_v)
 {
 	while (true)
 	{
 		var next_y = y + sign(vsp);
-		var wall_block_v = place_meeting(x, next_y, oWall);
-		var plat_block_v = false;
-		
 		var check_plat_v = instance_place(x, next_y, oInteractable);
-		if (check_plat_v != noone)
-		{
-			if (check_plat_v.is_platform == true && check_plat_v.is_active == true && check_plat_v.colour_type == current_colour)
-				plat_block_v = true;
-		}
+		
+		var wall_block_v = place_meeting(x, next_y, oWall) || (check_plat_v != noone && check_plat_v.type == "door");
+		var plat_block_v = (check_plat_v != noone && ((check_plat_v.type == "platform" && check_plat_v.is_active == true && check_plat_v.colour_type == player_colour) || (check_plat_v.type == "box" && check_plat_v.colour_type == player_colour)));
 		
 		if (!wall_block_v && !plat_block_v)
 			y = next_y;
@@ -110,18 +117,11 @@ if (hit_floor || hit_platform_v)
 }
 y += vsp;
 
-
-// Check for ground
-var on_wall = place_meeting(x, y + 1, oWall);
-var on_platform = false;
-
+// --- GROUND & ENVIRONMENT DETECTION ---
 var inst_ground = instance_place(x, y + 1, oInteractable);
-if (inst_ground != noone)
-{
-	if (inst_ground.is_platform == true && inst_ground.is_active == true && inst_ground.colour_type == current_colour)
-		on_platform = true;
-}
 
+var on_wall = place_meeting(x, y + 1, oWall) || (inst_ground != noone && inst_ground.type == "door");
+var on_platform = (inst_ground != noone && ((inst_ground.type == "platform" && inst_ground.is_active == true && inst_ground.colour_type == player_colour) || (inst_ground.type == "box" && inst_ground.colour_type == player_colour)));
 var is_grounded = on_wall || on_platform;
 
 // Coyote timer management
@@ -136,7 +136,6 @@ else
 	coyote_timer -= 1;
 	vsp += grav;
 }
-
 
 // Coyote jump execution
 if (jump && coyote_timer > 0)
