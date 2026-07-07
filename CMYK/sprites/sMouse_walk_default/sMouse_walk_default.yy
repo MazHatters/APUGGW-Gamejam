@@ -24,7 +24,7 @@
   ],
   "name":"sMouse_walk_default",
   "nineSlice":null,
-  "origin":4,
+  "origin":9,
   "parent":{
     "name":"Walk",
     "path":"folders/Sprites/Players/Player 1/Walk.yy",
@@ -80,7 +80,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":112,
-    "yorigin":80,
+    "yorigin":78,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

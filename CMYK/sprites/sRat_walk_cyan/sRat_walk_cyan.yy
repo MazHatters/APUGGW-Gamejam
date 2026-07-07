@@ -24,7 +24,7 @@
   ],
   "name":"sRat_walk_cyan",
   "nineSlice":null,
-  "origin":4,
+  "origin":9,
   "parent":{
     "name":"Walk",
     "path":"folders/Sprites/Players/Player 2/Walk.yy",
@@ -80,7 +80,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":105,
-    "yorigin":80,
+    "yorigin":72,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
