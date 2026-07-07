@@ -8,7 +8,7 @@ max_speed = 7;		// <- Max player speed
 accel = 0.7;		// <- Player accelaration rate
 friction_val = 0.5;	// <- How much you want the player to slow down when you stop moving
 grav = 0.3;			// <- Gravity 
-jump_vel = -6.5;
+jump_vel = -10;
 
 // Vectors
 hsp = 0;			// <- For the player to move horizontally

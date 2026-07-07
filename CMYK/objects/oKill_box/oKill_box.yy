@@ -30,8 +30,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sLaser",
-    "path":"sprites/sLaser/sLaser.yy",
+    "name":"sKey",
+    "path":"sprites/sKey/sKey.yy",
   },
   "spriteMaskId":null,
   "visible":true,
