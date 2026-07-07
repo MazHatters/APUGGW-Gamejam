@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sMenuButton",
-    "path":"sprites/sMenuButton/sMenuButton.yy",
+    "name":"sContinue",
+    "path":"sprites/sContinue/sContinue.yy",
   },
   "spriteMaskId":null,
   "visible":true,
