@@ -35,7 +35,7 @@ else
 	}
 }
 
-// --- HORIZONTAL COLLISION ---
+// Horizontal collision
 var inst_h = instance_place(x + hsp, y, oInteractable);
 
 // Doors act exactly like oWall, platforms require colour and active checks
@@ -91,7 +91,7 @@ if (hit_wall || hit_platform)
 }
 x += hsp;
 
-// --- VERTICAL COLLISION ---
+// Vertical collision
 var inst_v = instance_place(x, y + vsp, oInteractable);
 
 var hit_floor = place_meeting(x, y + vsp, oWall) || (inst_v != noone && inst_v.type == "door");
@@ -117,7 +117,7 @@ if (hit_floor || hit_platform_v)
 }
 y += vsp;
 
-// --- GROUND & ENVIRONMENT DETECTION ---
+// Ground detection
 var inst_ground = instance_place(x, y + 1, oInteractable);
 
 var on_wall = place_meeting(x, y + 1, oWall) || (inst_ground != noone && inst_ground.type == "door");
@@ -144,42 +144,39 @@ if (jump && coyote_timer > 0)
 	coyote_timer = 0;
 }
 
-
-// --- STATE MACHINE & ANIMATION ENGINE ---
-
-// 1. Evaluate movement state flags
-if (!is_grounded)
-{
+// State machine and animation engine
+if (is_grounded == false)
 	state = "jump";
-}
 else if (hsp != 0)
-{
 	state = "walk";
-}
 else
-{
 	state = "idle";
-}
 
-// 2. Control sprite facing orientation tracking flip parameters
+	// handle sprite direction facing
 if (move_dir != 0)
-{
 	facing = move_dir;
+
+	// Store history of previous sprite before updating
+var prev_sprite = sprite_index;
+
+	// Run custom FSM here
+update_player_sprite(state);
+
+	// Reset image counter ONLY if sprite asset changed
+if (sprite_index != prev_sprite)
+{
+	image_index = 0;
+	image_speed = 1;	// <- Restores animation speed if the player was in jump state
 }
 
-// 3. Dynamic lookup using the direct variable definition argument string
-var target_sprite_name = character_prefix + state + "_" + player_colour;
-var target_sprite = asset_get_index(target_sprite_name);
-
-// Apply asset swap safely if match found in assets folder hierarchy
-if (target_sprite != -1)
+	// Making the jump animation only loop once
+if (state == "jump")
 {
-	if (sprite_index != target_sprite)
+	if (image_index >= image_number - 1)	
 	{
-		sprite_index = target_sprite;
-		image_index = 0; // Reset frame index counter back to start frame
+		image_speed = 0;
+		image_index = image_number - 1;	// <- Freezes on the last frame
 	}
 }
-
-// Render dynamic mirror flip handling
+	// Adjust horizontal axis rendering
 image_xscale = facing;

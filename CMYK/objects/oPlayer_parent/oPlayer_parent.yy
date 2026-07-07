@@ -35,12 +35,12 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sIdle_mouse_default",
-    "path":"sprites/sIdle_mouse_default/sIdle_mouse_default.yy",
+    "name":"sMouse_idle_default",
+    "path":"sprites/sMouse_idle_default/sMouse_idle_default.yy",
   },
   "spriteMaskId":{
-    "name":"sIdle_mouse_default",
-    "path":"sprites/sIdle_mouse_default/sIdle_mouse_default.yy",
+    "name":"sMouse_idle_default",
+    "path":"sprites/sMouse_idle_default/sMouse_idle_default.yy",
   },
   "visible":true,
 }
