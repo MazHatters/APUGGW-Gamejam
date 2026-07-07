@@ -79,6 +79,8 @@ if (type == "laser")
 			}
 		}
 	}
+	// Reset signal for the next frame if linked to pressure plates
+	is_active = false;
 }
 
 // Apply gravity only if this instance is a box
@@ -150,15 +152,13 @@ if (type == "pressure plate")
 	}
 
 	// Broadcast the active state to all corresponding interactables with the same ID
-	var my_id = inst_id;
-	with (oInteractable)
+	if (activated == true)
 	{
-		if (inst_id == my_id)
+		var my_id = inst_id;
+		with (oInteractable)
 		{
-			if (activated == true)
+			if (inst_id == my_id)
 				is_active = true;
-			else
-				is_active = false;
 		}
 	}
 }

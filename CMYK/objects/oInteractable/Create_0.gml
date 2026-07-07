@@ -19,6 +19,11 @@
 // IMPORTANT NOTE
 // only colour switch, button, platform, teleporter and box needs a colour type
 
+// Other important notes
+// -button, pressure plate, platform, door and laser both needs an inst_id set in creation code to be triggered
+// -inst_id must not be 0 if not set to be permanently active
+// -if the platform, door or the laser is to be permanently active, set inst_id as 0 and is_active to true
+
 // Sets the sprites for the corresponding interactable
 if (type == "colour switch")
 	sprite_index = sColour_switch;

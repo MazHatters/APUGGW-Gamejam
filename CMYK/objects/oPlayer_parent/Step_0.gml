@@ -35,7 +35,7 @@ else
 	}
 }
 
-// Horizontal collision
+// --- HORIZONTAL COLLISION ---
 var inst_h = instance_place(x + hsp, y, oInteractable);
 
 // Doors act exactly like oWall, platforms require colour and active checks
@@ -91,7 +91,7 @@ if (hit_wall || hit_platform)
 }
 x += hsp;
 
-// Vertical collision
+// --- VERTICAL COLLISION ---
 var inst_v = instance_place(x, y + vsp, oInteractable);
 
 var hit_floor = place_meeting(x, y + vsp, oWall) || (inst_v != noone && inst_v.type == "door");

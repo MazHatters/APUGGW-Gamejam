@@ -76,7 +76,7 @@ else if (type == "key")
 else if (type == "exit")
 {
 	if (other.has_key == true)
-		room_restart();
+		room_goto_next();
 }
 
 // Lasers, nuff said, if player touch, room resets
