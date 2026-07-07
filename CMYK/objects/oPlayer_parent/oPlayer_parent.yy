@@ -36,9 +36,12 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sPlayer1",
-    "path":"sprites/sPlayer1/sPlayer1.yy",
+    "name":"sIdle_mouse_default",
+    "path":"sprites/sIdle_mouse_default/sIdle_mouse_default.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"sIdle_mouse_default",
+    "path":"sprites/sIdle_mouse_default/sIdle_mouse_default.yy",
+  },
   "visible":true,
 }

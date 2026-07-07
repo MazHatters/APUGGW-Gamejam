@@ -152,13 +152,15 @@ if (type == "pressure plate")
 	}
 
 	// Broadcast the active state to all corresponding interactables with the same ID
-	if (activated == true)
+	var my_id = inst_id;
+	with (oInteractable)
 	{
-		var my_id = inst_id;
-		with (oInteractable)
+		if (inst_id == my_id && id != other.id)
 		{
-			if (inst_id == my_id)
+			if (other.was_activated == true)
 				is_active = true;
+			else if (type == "platform" || type == "door")
+				is_active = false;
 		}
 	}
 }
