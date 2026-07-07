@@ -36,25 +36,53 @@ else
 }
 
 // Horizontal collision
-var inst_h = instance_place(x + hsp, y, oInteractable);
+var hit_wall = place_meeting(x + hsp, y, oWall);
+var hit_platform = false;
+var box_to_push = noone;
 
-// Doors act exactly like oWall, platforms require colour and active checks
-var hit_wall = place_meeting(x + hsp, y, oWall) || (inst_h != noone && inst_h.type == "door");
-var hit_platform = (inst_h != noone && inst_h.type == "platform" && inst_h.is_active == true && inst_h.colour_type == current_colour);
+with (oInteractable)
+{
+	if (place_meeting(x - other.hsp, y, other.id))
+	{
+		if (type == "platform" && is_active == true && colour_type == other.current_colour)
+			hit_platform = true;
+			
+		if (type == "box" && colour_type == other.current_colour)
+			box_to_push = id;
+			
+		if (type == "door")
+			hit_wall = true;
+	}
+}
 
 // Pushable box interaction
-if (inst_h != noone && inst_h.type == "box" && inst_h.colour_type == current_colour)
+if (box_to_push != noone)
 {
 	hsp *= 0.5; 
-	with (inst_h)
+	with (box_to_push)
 	{
 		var push_dir = sign(other.hsp);
 		var pixels_to_push = abs(other.hsp);
 		
 		while (pixels_to_push > 0)
 		{
+			// Check what interactable is directly in the path of the box
 			var check_other = instance_place(x + push_dir, y, oInteractable);
-			var box_blocked = place_meeting(x + push_dir, y, oWall) || 
+			
+			// Verify if the wall ahead is an actual solid wall or just a decorative/embedded pressure plate floor
+			var hit_solid_wall = place_meeting(x + push_dir, y, oWall);
+			
+			// If there is an interactable right where the wall is, check if it's a pressure plate
+			var check_plate_here = instance_place(x + push_dir, y, oInteractable);
+			if (check_plate_here != noone)
+			{
+				if (check_plate_here.type == "pressure plate")
+					// The wall under a pressure plate is safe to pass through!
+					hit_solid_wall = false; 
+			}
+			
+			// Blocked only if it hits a real wall, a closed door, or another solid box
+			var box_blocked = hit_solid_wall || 
 			                  (check_other != noone && (check_other.type == "door" || check_other.type == "box"));
 			
 			if (!box_blocked)

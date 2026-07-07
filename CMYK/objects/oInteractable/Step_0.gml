@@ -93,8 +93,11 @@ if (type == "box")
     var inst_below = instance_place(x, y + 1, oInteractable);
     if (inst_below != noone)
     {
-        // Stand on platforms of the same color, or any other box
-        if ((inst_below.type == "platform" && inst_below.is_active == true && inst_below.colour_type == colour_type) || inst_below.type == "box")
+        // FIX: Stand on platforms of the same color, other boxes, OR pressure plates / buttons
+        if ((inst_below.type == "platform" && inst_below.is_active == true && inst_below.colour_type == colour_type) 
+			|| inst_below.type == "box" 
+			|| inst_below.type == "pressure plate" 
+			|| inst_below.type == "button")
         {
             box_on_floor = true;
         }
@@ -103,8 +106,6 @@ if (type == "box")
     // Fall if not grounded
     if (!box_on_wall && !box_on_floor)
     {
-        // Simple pixel-perfect down fall using a global/local gravity constant
-        // Replace '4' withplayer 'grav' variable if accessible
         var fall_speed = 6; 
         
         while (fall_speed > 0)
@@ -116,8 +117,14 @@ if (type == "box")
             var check_below = instance_place(x, next_box_y, oInteractable);
             if (check_below != noone)
             {
-                if ((check_below.type == "platform" && check_below.is_active == true && check_below.colour_type == colour_type) || check_below.type == "box")
+                // FIX: Block downward movement if hitting a platform, box, pressure plate, or button
+                if ((check_below.type == "platform" && check_below.is_active == true && check_below.colour_type == colour_type) 
+					|| check_below.type == "box" 
+					|| check_below.type == "pressure plate" 
+					|| check_below.type == "button")
+				{
                     block_interact = true;
+				}
             }
             
             if (!block_wall && !block_interact)
@@ -127,11 +134,12 @@ if (type == "box")
             }
             else
             {
-                break; // Hit the ground
+                break; // Hit the ground safely
             }
         }
     }
 }
+
 
 // Pressure plate detection execution
 if (type == "pressure plate")
