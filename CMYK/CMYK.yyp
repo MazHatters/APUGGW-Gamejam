@@ -25,9 +25,9 @@
     {"$GMFolder":"","%Name":"Jump","folderPath":"folders/Sprites/Players/Player 1/Jump.yy","name":"Jump","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Walk","folderPath":"folders/Sprites/Players/Player 1/Walk.yy","name":"Walk","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Player 2","folderPath":"folders/Sprites/Players/Player 2.yy","name":"Player 2","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Walk","folderPath":"folders/Sprites/Players/Player 2/Walk.yy","name":"Walk","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Idle","folderPath":"folders/Sprites/Players/Player 2/Idle.yy","name":"Idle","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Jump","folderPath":"folders/Sprites/Players/Player 2/Jump.yy","name":"Jump","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Walk","folderPath":"folders/Sprites/Players/Player 2/Walk.yy","name":"Walk","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[],
@@ -103,9 +103,9 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"tut_2","path":"rooms/tut_2/tut_2.yy",},},
     {"roomId":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
     {"roomId":{"name":"tut_1","path":"rooms/tut_1/tut_1.yy",},},
+    {"roomId":{"name":"tut_2","path":"rooms/tut_2/tut_2.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

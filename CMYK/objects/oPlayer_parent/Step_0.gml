@@ -143,3 +143,43 @@ if (jump && coyote_timer > 0)
 	vsp = jump_vel;
 	coyote_timer = 0;
 }
+
+
+// --- STATE MACHINE & ANIMATION ENGINE ---
+
+// 1. Evaluate movement state flags
+if (!is_grounded)
+{
+	state = "jump";
+}
+else if (hsp != 0)
+{
+	state = "walk";
+}
+else
+{
+	state = "idle";
+}
+
+// 2. Control sprite facing orientation tracking flip parameters
+if (move_dir != 0)
+{
+	facing = move_dir;
+}
+
+// 3. Dynamic lookup using the direct variable definition argument string
+var target_sprite_name = character_prefix + state + "_" + player_colour;
+var target_sprite = asset_get_index(target_sprite_name);
+
+// Apply asset swap safely if match found in assets folder hierarchy
+if (target_sprite != -1)
+{
+	if (sprite_index != target_sprite)
+	{
+		sprite_index = target_sprite;
+		image_index = 0; // Reset frame index counter back to start frame
+	}
+}
+
+// Render dynamic mirror flip handling
+image_xscale = facing;
