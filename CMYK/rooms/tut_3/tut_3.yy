@@ -13,7 +13,6 @@
     {"name":"inst_7C563742_1_1","path":"rooms/tut_3/tut_3.yy",},
     {"name":"inst_7B84331B1_1","path":"rooms/tut_3/tut_3.yy",},
     {"name":"inst_5F21E3DD1","path":"rooms/tut_3/tut_3.yy",},
-    {"name":"inst_5473393A1","path":"rooms/tut_3/tut_3.yy",},
     {"name":"inst_1BB98415_1","path":"rooms/tut_3/tut_3.yy",},
     {"name":"inst_5F088E7A1","path":"rooms/tut_3/tut_3.yy",},
     {"name":"inst_60E4F258_1","path":"rooms/tut_3/tut_3.yy",},
@@ -45,12 +44,9 @@
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oLaser","path":"objects/oLaser/oLaser.yy",},"propertyId":{"name":"inst_id","path":"objects/oLaser/oLaser.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"1",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oLaser","path":"objects/oLaser/oLaser.yy",},"propertyId":{"name":"movey","path":"objects/oLaser/oLaser.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"-300",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.6153846,"scaleY":1.0,"x":294.0,"y":722.0,},
-        {"$GMRInstance":"v4","%Name":"inst_5473393A1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5473393A1","objectId":{"name":"oPressure_plate","path":"objects/oPressure_plate/oPressure_plate.yy",},"properties":[
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oPressure_plate","path":"objects/oPressure_plate/oPressure_plate.yy",},"propertyId":{"name":"inst_id","path":"objects/oPressure_plate/oPressure_plate.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"2",},
-          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":0.5,"x":960.0,"y":800.0,},
         {"$GMRInstance":"v4","%Name":"inst_1BB98415_1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1BB98415_1","objectId":{"name":"oKey","path":"objects/oKey/oKey.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":128.0,"y":800.0,},
         {"$GMRInstance":"v4","%Name":"inst_5F088E7A1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5F088E7A1","objectId":{"name":"oPressure_plate","path":"objects/oPressure_plate/oPressure_plate.yy",},"properties":[
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oPressure_plate","path":"objects/oPressure_plate/oPressure_plate.yy",},"propertyId":{"name":"inst_id","path":"objects/oPressure_plate/oPressure_plate.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"3",},
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oPressure_plate","path":"objects/oPressure_plate/oPressure_plate.yy",},"propertyId":{"name":"inst_id","path":"objects/oPressure_plate/oPressure_plate.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"1",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":0.5,"x":1072.0,"y":928.0,},
         {"$GMRInstance":"v4","%Name":"inst_60E4F258_1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_60E4F258_1","objectId":{"name":"oBox","path":"objects/oBox/oBox.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oBox","path":"objects/oBox/oBox.yy",},"propertyId":{"name":"colour_type","path":"objects/oBox/oBox.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"yellow",},
