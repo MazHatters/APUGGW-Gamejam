@@ -61,7 +61,19 @@ with (oPlatform)
 // Query standalone box assets ahead
 with (oBox)
 {
+<<<<<<< HEAD
 	if (place_meeting(x - other.hsp, y, other.id))
+=======
+	// Corrected vector logic: Check if the player moving forward will hit the box
+	if (place_meeting(x, y, other))
+	{
+		if (colour_type == other.current_colour)
+			box_to_push = id;
+	}
+	
+	// Backup check: Check if player is right next to the box in their moving direction
+	if (place_meeting(x - sign(other.hsp), y, other.id) && other.hsp != 0)
+>>>>>>> gameplay
 	{
 		if (colour_type == other.current_colour)
 			box_to_push = id;
@@ -79,6 +91,7 @@ if (box_to_push != noone)
 		
 		while (pixels_to_push > 0)
 		{
+<<<<<<< HEAD
 			// Check what interactable is directly in the path of the box
 			var check_other_box = instance_place(x + push_dir, y, oBox);
 			var check_door = instance_place(x + push_dir, y, oDoor);
@@ -95,6 +108,19 @@ if (box_to_push != noone)
 			}
 			
 			// Blocked only if it hits a real wall, a closed door, or another solid box
+=======
+			var check_other_box = instance_place(x + push_dir, y, oBox);
+			var check_door = instance_place(x + push_dir, y, oDoor);
+			
+			var hit_solid_wall = place_meeting(x + push_dir, y, oWall) || (check_door != noone);
+			
+			var check_plate_here = instance_place(x + push_dir, y, oPressure_plate);
+			if (check_plate_here != noone)
+			{
+				hit_solid_wall = false; 
+			}
+			
+>>>>>>> gameplay
 			var box_blocked = hit_solid_wall || (check_other_box != noone);
 			
 			if (!box_blocked)

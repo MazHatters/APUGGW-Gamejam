@@ -45,6 +45,14 @@
   "resources":[
     {"id":{"name":"fnt_menu","path":"fonts/fnt_menu/fnt_menu.yy",},},
     {"id":{"name":"obj_buttonParent","path":"objects/obj_buttonParent/obj_buttonParent.yy",},},
+<<<<<<< HEAD
+=======
+    {"id":{"name":"obj_Continue","path":"objects/obj_Continue/obj_Continue.yy",},},
+    {"id":{"name":"obj_marker","path":"objects/obj_marker/obj_marker.yy",},},
+    {"id":{"name":"obj_NewGame","path":"objects/obj_NewGame/obj_NewGame.yy",},},
+    {"id":{"name":"obj_quit","path":"objects/obj_quit/obj_quit.yy",},},
+    {"id":{"name":"obj_settings","path":"objects/obj_settings/obj_settings.yy",},},
+>>>>>>> gameplay
     {"id":{"name":"obj_Title","path":"objects/obj_Title/obj_Title.yy",},},
     {"id":{"name":"oBox","path":"objects/oBox/oBox.yy",},},
     {"id":{"name":"oButton","path":"objects/oButton/oButton.yy",},},
@@ -63,6 +71,10 @@
     {"id":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
     {"id":{"name":"tut_1","path":"rooms/tut_1/tut_1.yy",},},
     {"id":{"name":"tut_2","path":"rooms/tut_2/tut_2.yy",},},
+<<<<<<< HEAD
+=======
+    {"id":{"name":"tut_3","path":"rooms/tut_3/tut_3.yy",},},
+>>>>>>> gameplay
     {"id":{"name":"ssIs_solid_at","path":"scripts/ssIs_solid_at/ssIs_solid_at.yy",},},
     {"id":{"name":"Sequence1","path":"sequences/Sequence1/Sequence1.yy",},},
     {"id":{"name":"soJump","path":"sounds/soJump/soJump.yy",},},
@@ -128,9 +140,16 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+<<<<<<< HEAD
     {"roomId":{"name":"tut_2","path":"rooms/tut_2/tut_2.yy",},},
     {"roomId":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
     {"roomId":{"name":"tut_1","path":"rooms/tut_1/tut_1.yy",},},
+=======
+    {"roomId":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
+    {"roomId":{"name":"tut_1","path":"rooms/tut_1/tut_1.yy",},},
+    {"roomId":{"name":"tut_2","path":"rooms/tut_2/tut_2.yy",},},
+    {"roomId":{"name":"tut_3","path":"rooms/tut_3/tut_3.yy",},},
+>>>>>>> gameplay
   ],
   "templateType":"game",
   "TextureGroups":[

@@ -8,4 +8,13 @@ else if (colour_type == "yellow")
 else if (colour_type == "black")
     image_index = 3;
 else
+<<<<<<< HEAD
 	sprite_index = sFallback;
+=======
+	sprite_index = sFallback;
+image_speed = 0;
+
+vsp = 0; // Vertical speed
+grav = 0.3; // Gravity acceleration per frame
+max_fall_speed = 8; // Terminal velocity cap
+>>>>>>> gameplay

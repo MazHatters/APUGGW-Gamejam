@@ -8,4 +8,9 @@ else if (colour_type == "yellow")
 else if (colour_type == "black")
     image_index = 3;
 else
+<<<<<<< HEAD
 	sprite_index = sFallback; // <- Fallback for invalid input
+=======
+	sprite_index = sFallback; // <- Fallback for invalid input
+image_speed = 0;
+>>>>>>> gameplay

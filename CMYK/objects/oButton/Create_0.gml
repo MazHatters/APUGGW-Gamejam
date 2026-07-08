@@ -9,4 +9,9 @@ else if (colour_type == "black")
     image_index = 3;
 else
 	sprite_index = sFallback;
+<<<<<<< HEAD
 is_active = false;
+=======
+is_active = false;
+image_speed = 0;
+>>>>>>> gameplay
