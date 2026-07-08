@@ -10,3 +10,4 @@ else if (colour_type == "black")
 else
 	sprite_index = sFallback;
 is_active = false;
+image_speed = 0;
