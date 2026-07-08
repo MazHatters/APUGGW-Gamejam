@@ -45,11 +45,6 @@
   "resources":[
     {"id":{"name":"fnt_menu","path":"fonts/fnt_menu/fnt_menu.yy",},},
     {"id":{"name":"obj_buttonParent","path":"objects/obj_buttonParent/obj_buttonParent.yy",},},
-    {"id":{"name":"obj_Continue","path":"objects/obj_Continue/obj_Continue.yy",},},
-    {"id":{"name":"obj_marker","path":"objects/obj_marker/obj_marker.yy",},},
-    {"id":{"name":"obj_NewGame","path":"objects/obj_NewGame/obj_NewGame.yy",},},
-    {"id":{"name":"obj_quit","path":"objects/obj_quit/obj_quit.yy",},},
-    {"id":{"name":"obj_settings","path":"objects/obj_settings/obj_settings.yy",},},
     {"id":{"name":"obj_Title","path":"objects/obj_Title/obj_Title.yy",},},
     {"id":{"name":"oBox","path":"objects/oBox/oBox.yy",},},
     {"id":{"name":"oButton","path":"objects/oButton/oButton.yy",},},
