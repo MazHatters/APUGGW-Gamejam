@@ -203,6 +203,7 @@ if (jump && coyote_timer > 0)
 {
 	vsp = jump_vel;
 	coyote_timer = 0;
+	audio_play_sound(soJump, 1, false, 0.7, 0, random_range(1, 2));
 }
 
 // State machine and animation engine
