@@ -35,23 +35,36 @@ else
 	}
 }
 
+// Ride moving doors horizontally if standing on top of one
+var inst_door_above = instance_place(x, y + 1, oDoor);
+if (inst_door_above != noone)
+{
+	x += inst_door_above.moved_x;
+	y += inst_door_above.moved_y;
+}
+
 // Horizontal collision
-var hit_wall = place_meeting(x + hsp, y, oWall);
+var hit_wall = place_meeting(x + hsp, y, oWall) || place_meeting(x + hsp, y, oDoor);
 var hit_platform = false;
 var box_to_push = noone;
 
-with (oInteractable)
+// Query standalone platform assets ahead
+with (oPlatform)
 {
 	if (place_meeting(x - other.hsp, y, other.id))
 	{
-		if (type == "platform" && is_active == true && colour_type == other.current_colour)
+		if (is_active == true && colour_type == other.current_colour)
 			hit_platform = true;
-			
-		if (type == "box" && colour_type == other.current_colour)
+	}
+}
+
+// Query standalone box assets ahead
+with (oBox)
+{
+	if (place_meeting(x - other.hsp, y, other.id))
+	{
+		if (colour_type == other.current_colour)
 			box_to_push = id;
-			
-		if (type == "door")
-			hit_wall = true;
 	}
 }
 
@@ -67,23 +80,22 @@ if (box_to_push != noone)
 		while (pixels_to_push > 0)
 		{
 			// Check what interactable is directly in the path of the box
-			var check_other = instance_place(x + push_dir, y, oInteractable);
+			var check_other_box = instance_place(x + push_dir, y, oBox);
+			var check_door = instance_place(x + push_dir, y, oDoor);
 			
 			// Verify if the wall ahead is an actual solid wall or just a decorative/embedded pressure plate floor
-			var hit_solid_wall = place_meeting(x + push_dir, y, oWall);
+			var hit_solid_wall = place_meeting(x + push_dir, y, oWall) || (check_door != noone);
 			
 			// If there is an interactable right where the wall is, check if it's a pressure plate
-			var check_plate_here = instance_place(x + push_dir, y, oInteractable);
+			var check_plate_here = instance_place(x + push_dir, y, oPressure_plate);
 			if (check_plate_here != noone)
 			{
-				if (check_plate_here.type == "pressure plate")
-					// The wall under a pressure plate is safe to pass through!
-					hit_solid_wall = false; 
+				// The wall under a pressure plate is safe to pass through!
+				hit_solid_wall = false; 
 			}
 			
 			// Blocked only if it hits a real wall, a closed door, or another solid box
-			var box_blocked = hit_solid_wall || 
-			                  (check_other != noone && (check_other.type == "door" || check_other.type == "box"));
+			var box_blocked = hit_solid_wall || (check_other_box != noone);
 			
 			if (!box_blocked)
 			{
@@ -99,44 +111,53 @@ if (box_to_push != noone)
 	}
 }
 
-// Horizontal pixel snapping
+// Direct horizontal velocity termination (No snapping loop)
 if (hit_wall || hit_platform)
 {
-	while (true)
-	{
-		var next_x = x + sign(hsp);
-		var check_plat = instance_place(next_x, y, oInteractable);
-		
-		var wall_block = place_meeting(next_x, y, oWall) || (check_plat != noone && check_plat.type == "door");
-		var plat_block = (check_plat != noone && check_plat.type == "platform" && check_plat.is_active == true && check_plat.colour_type == current_colour);
-		
-		if (!wall_block && !plat_block)
-			x = next_x;
-		else
-			break;
-	}
 	hsp = 0;
 }
 x += hsp;
 
 // Vertical collision
-var inst_v = instance_place(x, y + vsp, oInteractable);
+var inst_v_box = instance_place(x, y + vsp, oBox);
 
-var hit_floor = place_meeting(x, y + vsp, oWall) || (inst_v != noone && inst_v.type == "door");
-var hit_platform_v = (inst_v != noone && ((inst_v.type == "platform" && inst_v.is_active == true && inst_v.colour_type == current_colour) || (inst_v.type == "box" && inst_v.colour_type == current_colour)));
+var hit_floor = place_meeting(x, y + vsp, oWall) || place_meeting(x, y + vsp, oDoor);
+var hit_box_v = (inst_v_box != noone && inst_v_box.colour_type == current_colour);
+var hit_platform_v = false;
+
+// Scan ALL platforms to see if at least one valid vertical collision registers
+with (oPlatform)
+{
+	if (is_active == true && colour_type == other.current_colour)
+	{
+		if (place_meeting(x, y - other.vsp, other.id))
+			hit_platform_v = true;
+	}
+}
 
 // Vertical pixel snapping
-if (hit_floor || hit_platform_v)
+if (hit_floor || hit_platform_v || hit_box_v)
 {
 	while (true)
 	{
 		var next_y = y + sign(vsp);
-		var check_plat_v = instance_place(x, next_y, oInteractable);
+		var check_box_v = instance_place(x, next_y, oBox);
 		
-		var wall_block_v = place_meeting(x, next_y, oWall) || (check_plat_v != noone && check_plat_v.type == "door");
-		var plat_block_v = (check_plat_v != noone && ((check_plat_v.type == "platform" && check_plat_v.is_active == true && check_plat_v.colour_type == current_colour) || (check_plat_v.type == "box" && check_plat_v.colour_type == current_colour)));
+		var wall_block_v = place_meeting(x, next_y, oWall) || place_meeting(x, next_y, oDoor);
+		var box_block_v = (check_box_v != noone && check_box_v.colour_type == current_colour);
+		var plat_block_v = false;
 		
-		if (!wall_block_v && !plat_block_v)
+		// Verify pixel snaps against all valid platforms individually
+		with (oPlatform)
+		{
+			if (is_active == true && colour_type == other.current_colour)
+			{
+				if (place_meeting(x, y - sign(other.vsp), other.id))
+					plat_block_v = true;
+			}
+		}
+		
+		if (!wall_block_v && !plat_block_v && !box_block_v)
 			y = next_y;
 		else
 			break;
@@ -146,11 +167,23 @@ if (hit_floor || hit_platform_v)
 y += vsp;
 
 // Ground detection
-var inst_ground = instance_place(x, y + 1, oInteractable);
+var inst_g_box = instance_place(x, y + 1, oBox);
 
-var on_wall = place_meeting(x, y + 1, oWall) || (inst_ground != noone && inst_ground.type == "door");
-var on_platform = (inst_ground != noone && ((inst_ground.type == "platform" && inst_ground.is_active == true && inst_ground.colour_type == current_colour) || (inst_ground.type == "box" && inst_ground.colour_type == current_colour)));
-var is_grounded = on_wall || on_platform;
+var on_wall = place_meeting(x, y + 1, oWall) || place_meeting(x, y + 1, oDoor);
+var on_box = (inst_g_box != noone && inst_g_box.colour_type == current_colour);
+var on_platform = false;
+
+// Scan ALL platforms concurrently to safeguard grounded integrity at intersections
+with (oPlatform)
+{
+	if (is_active == true && colour_type == other.current_colour)
+	{
+		if (place_meeting(x, y - 1, other.id))
+			on_platform = true;
+	}
+}
+
+var is_grounded = on_wall || on_platform || on_box;
 
 // Coyote timer management
 if (is_grounded)
