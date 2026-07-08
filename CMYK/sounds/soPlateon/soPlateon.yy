@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"soPlateon",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.3497279,
+  "exportDir":"",
+  "name":"soPlateon",
+  "parent":{
+    "name":"interactable_sfx",
+    "path":"folders/Sounds/interactable_sfx.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"soPlateon.wav",
+  "volume":1.0,
+}

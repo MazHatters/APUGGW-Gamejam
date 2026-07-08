@@ -9,6 +9,7 @@ if (check_player != noone)
 			is_active = true;
 		else
 			is_active = false;
+		audio_play_sound(soLever, 1, false, 1, 0, random_range(1, 2));
 	}
 }
 

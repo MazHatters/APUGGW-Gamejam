@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"soJump",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.74213153,
+  "exportDir":"",
+  "name":"soJump",
+  "parent":{
+    "name":"player_sfx",
+    "path":"folders/Sounds/player_sfx.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"soJump.wav",
+  "volume":1.0,
+}

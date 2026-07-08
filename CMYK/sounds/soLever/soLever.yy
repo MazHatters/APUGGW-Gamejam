@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"soLever",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.5012698,
+  "exportDir":"",
+  "name":"soLever",
+  "parent":{
+    "name":"interactable_sfx",
+    "path":"folders/Sounds/interactable_sfx.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"soLever.wav",
+  "volume":1.0,
+}
