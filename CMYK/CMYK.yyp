@@ -134,10 +134,10 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"tut_3","path":"rooms/tut_3/tut_3.yy",},},
     {"roomId":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
     {"roomId":{"name":"tut_1","path":"rooms/tut_1/tut_1.yy",},},
     {"roomId":{"name":"tut_2","path":"rooms/tut_2/tut_2.yy",},},
+    {"roomId":{"name":"tut_3","path":"rooms/tut_3/tut_3.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
